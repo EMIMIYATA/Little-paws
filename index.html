@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="厳選したペットサロンと認定ペットシッターを探せる掲載サイト">
+<title>LITTLE PAWS｜ペットサロン・ペットシッター検索</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400&family=Noto+Sans+JP:wght@300;400;500&display=swap">
+<style>
+:root{--bg:#faf9f6;--card:#fff;--ink:#1a1a1a;--sub:#6e6a63;--line:#e5e2dc;--champ:#c5b8a5;--tint:#f3efea;--acc:#9e8f7a;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15140f;--card:#201f19;--ink:#f1ede4;--sub:#a8a296;--line:#38352c;--tint:#2a281f;--champ:#8a7d68;--acc:#c5b8a5}}
+:root[data-theme="dark"]{--bg:#15140f;--card:#201f19;--ink:#f1ede4;--sub:#a8a296;--line:#38352c;--tint:#2a281f;--champ:#8a7d68;--acc:#c5b8a5}
+*{box-sizing:border-box}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 14px/1.8 "Noto Sans JP",sans-serif;-webkit-font-smoothing:antialiased}
+p{margin:0 0 .9em}
+h1,h2,h3,p,.meta,.ok{text-wrap:pretty;word-break:auto-phrase;overflow-wrap:anywhere}
+.bio{white-space:pre-line;line-height:2;margin:14px 0 18px}
+.ok{line-height:1.9}
+.serif{font-family:"Cormorant Garamond",Georgia,serif}
+.it{font-style:italic;color:var(--sub);letter-spacing:.12em}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--bg);border-bottom:1px solid var(--line)}
+.in{max-width:1040px;margin:0 auto;padding:0 18px}
+.hd{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+.logo{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none}
+.logo svg{width:34px;height:34px}
+.logo b{display:block;font:500 17px/1 "Cormorant Garamond",serif;letter-spacing:.22em}
+.logo i{font:italic 400 12px "Cormorant Garamond",serif;color:var(--sub);letter-spacing:.14em}
+button,select,input,textarea{font:inherit;color:inherit}
+.btn{border:1px solid var(--ink);background:none;border-radius:999px;padding:9px 18px;font-size:12px;letter-spacing:.1em;cursor:pointer}
+.btn:hover,.btn.fill{background:var(--ink);color:var(--bg)}
+.btn.fill:hover{opacity:.85}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.hero{text-align:center;padding:44px 0 28px}
+.hero svg{width:60px;height:60px;color:var(--ink)}
+.hero h1{font-weight:300;font-size:clamp(22px,5vw,34px);letter-spacing:.08em;line-height:1.7;margin:10px 0}
+.hero p{max-width:560px;margin:0 auto;color:var(--sub);font-size:13px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+.tabs{display:flex;border-bottom:1px solid var(--line);margin-bottom:16px}
+.tabs button{flex:1;border:0;background:none;padding:10px 4px;color:var(--sub);cursor:pointer;border-bottom:2px solid transparent;letter-spacing:.06em}
+.tabs button[aria-selected="true"]{color:var(--ink);border-color:var(--ink)}
+.grid2{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+.grid2 .wide{grid-column:1/-1}
+.fld,label input,label select,label textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:11px 14px;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chip{border:1px solid var(--line);background:var(--bg);color:var(--sub);border-radius:999px;padding:4px 13px;font-size:12px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.chip.pet[aria-pressed="true"]{background:var(--champ);border-color:var(--champ);color:#1a1a1a}
+.sec{padding:36px 0 8px}
+.sec h2{font-weight:400;font-size:21px;letter-spacing:.08em;margin:0 0 14px}
+.priv{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.priv .panel{padding:18px}
+.priv h3{margin:6px 0;font-weight:500;font-size:15px;line-height:1.5}
+.priv p{margin:0 0 12px;font-size:12px;color:var(--sub)}
+.code{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:10px;gap:8px}
+.code code{font:500 16px "Cormorant Garamond",serif;letter-spacing:.18em}
+.mini{border:0;background:var(--tint);border-radius:999px;padding:6px 13px;font-size:12px;cursor:pointer}
+.bar{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:16px}
+.bar select{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:12px}
+.badge{background:var(--tint);border-radius:999px;padding:2px 12px;font-size:12px;margin-left:8px}
+.list{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;transition:transform .3s,border-color .3s}
+.card:hover{transform:translateY(-2px);border-color:var(--champ)}
+.ch{background:var(--tint);padding:14px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.ch small{font-size:11px;letter-spacing:.14em;color:var(--sub)}
+.ch .serif{font-size:14px;margin:0}
+.heart{border:0;background:none;font-size:20px;line-height:1;cursor:pointer;color:var(--acc);padding:2px}
+.cb{padding:16px 18px;flex:1}
+.cb h3{margin:0;font-weight:500;font-size:17px;line-height:1.5}
+.meta{font-size:12px;color:var(--sub)}
+.tag{display:inline-block;font-size:11px;border:1px solid var(--line);border-radius:999px;padding:0 10px;margin:8px 4px 0 0;color:var(--sub)}
+.cf{padding:12px 18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.cf .serif{font-size:17px}
+.empty{text-align:center;color:var(--sub);padding:44px 10px;border:1px dashed var(--line);border-radius:18px}
+.partner{margin:36px 0 70px;text-align:center}
+.partner h2{font-weight:300}
+footer{border-top:1px solid var(--line);padding:22px 0 90px;text-align:center;font-size:11px;color:var(--sub);letter-spacing:.1em}
+dialog{border:1px solid var(--line);border-radius:24px;padding:0;width:min(600px,calc(100% - 20px));max-height:92vh;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(20,18,12,.5)}
+.dlg{padding:24px}
+.dlg h3{font-weight:400;font-size:23px;letter-spacing:.05em;margin:0}
+.x{float:right;border:1px solid var(--line);background:var(--card);border-radius:50%;width:34px;height:34px;cursor:pointer}
+.menu{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:8px 0 16px}
+.menu div{display:flex;justify-content:space-between;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line)}
+.menu div:last-child{border:0}
+label{display:block;font-size:11px;letter-spacing:.08em;color:var(--sub);margin-top:12px}
+label input,label select,label textarea{margin-top:4px;color:var(--ink)}
+.ok{background:var(--tint);border:1px solid var(--champ);border-radius:12px;padding:12px;margin-top:12px;font-size:12px}
+details{font-size:12px;color:var(--sub);margin-top:8px}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 20px;border-radius:999px;font-size:12px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:99;max-width:90%;text-align:center}
+.toast.on{opacity:1}
+@media (max-width:520px){.grid2{grid-template-columns:1fr}.logo i{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="paw" viewBox="0 0 100 100"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M50 76C43 68 37 64 37 59c0-3.5 3-5.5 6-5.5 3 0 5.500 2.300 7 4.700 1.500-2.400 4-4.700 7-4.700 3 0 6 2 6 5.500 0 5-6 9-13 17C39 84 24 77 27 62c2-11 10-18 3-27-6-7-18-2-16 10 2 11 16 12 22 2 6-11 10-26 0-31-9-4-13 7-6 15 8 9 32 9 40 0 7-8 3-19-6-15-10 5-6 20 0 31 6 10 20 9 22-2 2-12-10-17-16-10-7 9 1 16 3 27 3 15-12 22-23 14z"/></symbol></svg>
+
+<header><div class="in hd">
+  <a href="#top" class="logo"><svg><use href="#paw"/></svg><span><b>LITTLE PAWS</b><i>pet care centre</i></span></a>
+  <div style="display:flex;gap:8px"><button class="btn" id="reqBtn" hidden>リクエスト</button><button class="btn" id="addTop">掲載サロン募集</button></div>
+</div></header>
+
+<main id="top" class="in">
+  <section class="hero">
+    <svg><use href="#paw"/></svg>
+    <p class="serif it" style="font-size:14px;letter-spacing:.3em">CURATED PET CARE DIRECTORY</p>
+    <h1>大切な家族に、上質なケアと安心の時間を。</h1>
+    <p>厳選したペットサロンと認定ペットシッターを、エリアや動物の種類から探せます。</p>
+  </section>
+
+  <section class="panel" aria-label="検索">
+    <div class="tabs" role="tablist" id="tabs">
+      <button role="tab" data-t="all" aria-selected="true">すべて</button>
+      <button role="tab" data-t="salon" aria-selected="false">ペットサロン</button>
+      <button role="tab" data-t="sitter" aria-selected="false">ペットシッター</button>
+    </div>
+    <div class="grid2">
+      <label>エリア<select id="city"></select></label>
+      <label>キーワード<input id="q" type="search" placeholder="例：シニア、完全個室、プードル"></label>
+    </div>
+    <div class="chips" id="pets" aria-label="動物の種類"></div>
+    <div class="chips" id="tags" aria-label="こだわり条件"></div>
+  </section>
+
+  <section class="sec" id="privileges">
+    <p class="serif it" style="margin:0">Member Privileges</p>
+    <h2>会員限定特典</h2>
+    <div class="priv">
+      <div class="panel"><span class="meta">初回限定</span><h3>初回ご利用 15%OFF</h3><p>はじめてのご利用時、基本料金から15%ご優待します。</p>
+        <div class="code"><code>LITTLEPAWS15</code><button class="mini" data-copy="LITTLEPAWS15">コピー</button></div></div>
+      <div class="panel"><span class="meta">ケア進呈</span><h3>オーガニック肉球・被毛ケア</h3><p>ボタニカルバームでの肉球ケア、またはシッターの詳細レポートを進呈。</p>
+        <div class="code"><code>PAWCARE2026</code><button class="mini" data-copy="PAWCARE2026">コピー</button></div></div>
+      <div class="panel"><span class="meta">安心保証</span><h3>賠償責任保険サポート</h3><p>予約リクエスト経由のケア時間中は専用窓口と保険が自動付帯。</p>
+        <div class="code"><span class="meta">手続き不要</span><button class="mini" id="ins">保証内容</button></div></div>
+    </div>
+  </section>
+
+  <section class="sec" id="directory">
+    <div class="bar">
+      <div><p class="serif it" style="margin:0">Selected Salons &amp; Sitters</p>
+        <h2 style="margin:0;display:inline">掲載一覧</h2><span class="badge" id="count"></span></div>
+      <div><select id="fav" aria-label="表示"><option value="">すべて</option><option value="1">お気に入りのみ</option></select>
+        <select id="sort" aria-label="並び替え"><option value="rec">おすすめ順</option><option value="rating">評価が高い順</option><option value="price">料金が低い順</option><option value="review">口コミが多い順</option></select></div>
+    </div>
+    <div class="list" id="list"></div>
+    <div class="empty" id="empty" hidden>条件に合う掲載がありません。<br>こだわり条件を外すか、別のエリアをお試しください。<br><br><button class="btn" id="reset">条件をリセット</button></div>
+  </section>
+
+  <section class="partner panel" id="for-salons">
+    <p class="serif it" style="margin:0">Partner With Us</p>
+    <h2>上質なケアを届けるサロン・シッター様へ</h2>
+    <p class="meta" style="max-width:520px;margin:0 auto 16px">審査を通過したパートナー様のみを掲載。新規パートナー様は初期掲載手数料を3か月無料でご案内します。</p>
+    <button class="btn fill" id="addBtm">新規掲載のお申し込み</button>
+  </section>
+</main>
+
+<footer><div class="in">© 2026 LITTLE PAWS pet care centre</div></footer>
+
+<dialog id="detail"><div class="dlg" id="detailBody"></div></dialog>
+<dialog id="info"><div class="dlg"><button class="x" data-close aria-label="閉じる">✕</button>
+  <p class="serif it" style="margin:0">Safety &amp; Insurance</p><h3>賠償責任保険サポート</h3>
+  <p class="meta">予約リクエストを通じて成立したケアでは、体調急変時の動物病院受診サポートと賠償責任保険が自動付帯されます。追加費用はかかりません。（デモ表示）</p></div></dialog>
+<dialog id="form"><form class="dlg" id="addForm">
+  <button type="button" class="x" data-close aria-label="閉じる">✕</button>
+  <p class="serif it" style="margin:0">Partner Application</p><h3>新規掲載のお申し込み</h3>
+  <label>屋号 *<input id="f_name" required maxlength="30" placeholder="例：Salon de Paws 表参道"></label>
+  <div class="grid2"><label>エリア *<select id="f_city"></select></label>
+  <label>業態 *<select id="f_type"><option value="salon">ペットサロン</option><option value="sitter">ペットシッター</option></select></label></div>
+  <div class="grid2"><label>対応動物 *<select id="f_pet"><option>犬</option><option>猫</option><option>小動物</option></select></label>
+  <label>基本料金（円）*<input id="f_price" type="number" min="500" step="100" required></label></div>
+  <label>動物取扱業 登録番号 *<input id="f_reg" required maxlength="40" placeholder="例：第12-3456号"></label>
+  <div class="ok"><b>登録証の確認について</b><br>掲載の承認前に、第一種動物取扱業の登録証（登録通知）の写しを確認します。<br>申し込み後に表示される案内に沿って、運営宛にお送りください。</div>
+  <label>紹介文（特徴・資格・こだわり）<textarea id="f_bio" rows="7" maxlength="300" placeholder="メモ程度でOK。下のAIボタンで文章に整えられます"></textarea></label>
+  <div style="margin-top:6px"><button type="button" class="mini" id="aiBtn" hidden>✨ AIで紹介文を作る・整える</button> <span class="meta" id="aiMsg"></span></div>
+  <div id="photoBox"><label>写真（最大4枚）<input id="f_photos" type="file" accept="image/*" multiple></label>
+  <div id="f_prev" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"></div></div>
+  <p class="meta">送信すると一覧の先頭に「審査中」として追加・保存されます。</p>
+  <button class="btn fill" style="width:100%;padding:13px" type="submit">掲載を申し込む</button>
+</form></dialog>
+<dialog id="next"><div class="dlg"><button class="x" data-close aria-label="閉じる">✕</button>
+  <p class="serif it" style="margin:0">Next Steps</p><h3>登録証の写しをお送りください</h3>
+  <p class="meta">「<span id="nextName"></span>」の掲載を受け付けました。公開前に、動物取扱業の登録を確認します。</p>
+  <div class="menu" style="padding:6px 16px"><div><span>1. 登録証（登録通知）の写しを用意</span></div><div><span>2. 写真またはPDFを、下記の宛先へメール送付</span></div><div><span>3. 件名に「屋号」と「登録番号」を記入</span></div><div><span>4. 確認後、「審査中」から公開に切り替わります</span></div></div>
+  <p>送付先：<b id="nextOps"></b></p>
+  <p class="meta">登録証には、住所や氏名などの個人情報が含まれます。公開の画面には掲載されません。</p><p class="meta">お申し込み画面への添付はせず、必ずメールでお送りください。</p><p class="meta">販売・貸出・保管・訓練・展示など、業種が登録証と一致しているかも確認します。</p>
+  <button class="btn fill" data-close style="width:100%;padding:13px">閉じる</button></div></dialog>
+<dialog id="reqs"><div class="dlg" id="reqsBody"></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="local-backend.js"></script>
+<script>
+const CITIES=["東京・表参道","東京・代官山","横浜","大阪","名古屋","福岡","札幌","埼玉"];
+const PETS=["犬","猫","小動物"];
+const TAGS=["オーガニックケア","シニア対応","完全個室","送迎あり","見守りカメラ","認定シッター"];
+let data=[
+{id:1,type:"salon",name:"MAISON PAWS 表参道",sub:"Bespoke Grooming & Botanical Spa",city:"東京・表参道",st:"表参道駅 B1出口 徒歩4分",pets:["犬","猫"],rating:4.9,rv:84,tags:["オーガニックケア","完全個室","送迎あり","シニア対応"],bio:"静かな個室で一頭ずつカウンセリング。オーガニッククレイとボタニカルエッセンスで、敏感肌の子も安心です。",menu:[["ボタニカルシャンプー＆ブロー（小型犬）",8800],["デザインカットコース",13200],["アロマ温浴＆肉球パック",3300]]},
+{id:2,type:"sitter",name:"ATELIER NOA 代官山",sub:"Private In-Home Pet Sitting",city:"東京・代官山",st:"代官山駅 徒歩3分（渋谷・恵比寿へ出張可）",pets:["犬","猫"],rating:5.0,rv:62,tags:["認定シッター","シニア対応","見守りカメラ"],bio:"愛玩動物看護師が、いつもの生活リズムを守ってお世話します。写真付きの詳細レポートをお届け。",menu:[["訪問シッティング 60分",4400],["ロングステイ見守り 120分",7700],["投薬・介護サポート加算",1100]]},
+{id:3,type:"salon",name:"L’EAU CLAIRE 横浜",sub:"Holistic Hydrotherapy & Coat Care",city:"横浜",st:"みなとみらい駅 徒歩5分",pets:["犬"],rating:4.8,rv:57,tags:["オーガニックケア","シニア対応","送迎あり"],bio:"高濃度炭酸泉とシルクアミノ酸の被毛補修スパ。関節にやさしい温浴はシニア期にも人気です。",menu:[["炭酸泉＆シルクスパ 60分",7500],["シニア向け温浴ケア",8900],["市内送迎（往復）",1650]]},
+{id:4,type:"salon",name:"salon blanc 心斎橋",sub:"Minimalist Grooming & Trim",city:"大阪",st:"心斎橋駅 3番出口 徒歩4分",pets:["犬","猫"],rating:4.9,rv:91,tags:["完全個室","オーガニックケア","見守りカメラ"],bio:"ケージレスでお預かりし、施術の様子は動画で確認できます。似合わせカットが得意です。",menu:[["ナチュラルシャンプー（小型犬）",7200],["似合わせスタイルカット",11000],["ハーブパック",2800]]},
+{id:5,type:"sitter",name:"CÔTE DOUCE 名古屋",sub:"Certified Pet Care & Sitting",city:"名古屋",st:"栄駅 徒歩5分（中区・東区・千種区）",pets:["犬","猫","小動物"],rating:4.8,rv:45,tags:["認定シッター","シニア対応","見守りカメラ"],bio:"事前カウンセリングで家庭ごとのルールに合わせたお世話を。急な出張や冠婚葬祭にも柔軟に対応します。",menu:[["基本シッティング 60分",3900],["お散歩＆ブラッシング 45分",3300],["多頭ペアサポート 60分",5200]]},
+{id:6,type:"salon",name:"VERDURE 福岡",sub:"Botanical Trim & Relaxation Spa",city:"福岡",st:"天神駅 徒歩6分（大名エリア）",pets:["犬","小動物"],rating:4.9,rv:68,tags:["オーガニックケア","送迎あり","シニア対応"],bio:"植物由来シャンプーとマイクロバブルで、トリミングが苦手な子にも負担の少ないケアを。",menu:[["マイクロバブルシャンプー",6800],["プレミアムカット＆保湿",10500],["市内送迎（片道）",880]]},
+{id:7,type:"salon",name:"NEIGE BLANCHE 札幌",sub:"Private Pet Care & Grooming",city:"札幌",st:"円山公園駅 徒歩5分",pets:["犬","猫"],rating:4.9,rv:51,tags:["完全個室","オーガニックケア","シニア対応"],bio:"乾燥する季節も、しっとりした被毛と肉球を守る保湿スパ＆トリミング。",menu:[["モイスチャー被毛スパ 60分",6500],["個室トリミングフルコース",11500],["円山エリア訪問ケア 60分",4200]]},
+{id:8,type:"sitter",name:"小さな家族の見守り隊",sub:"Small Animal Sitting",city:"埼玉",st:"さいたま市内 訪問対応",pets:["小動物"],rating:4.6,rv:41,tags:["認定シッター","見守りカメラ"],bio:"うさぎ・ハムスター・フェレットなど、小さな家族のお世話専門。健康チェック付きです。",menu:[["訪問お世話 30分",2000],["健康チェック付き 30分",2800]]}
+];
+data.forEach(d=>d.price=Math.min(...d.menu.map(m=>m[1])));
+const BASE=data.slice();let dbList=[],DB=null,UID=null,OWNER=false,reqs=[];
+const S={tab:"all",pet:"",tags:[],favs:new Set(),reqs:[]};let nid=100;
+const $=s=>document.querySelector(s);
+const yen=n=>"¥"+n.toLocaleString("ja-JP");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const TL={salon:"ペットサロン",sitter:"ペットシッター"};
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),2400)}
+function fillCities(){
+  $("#city").innerHTML='<option value="">全国すべて</option>'+CITIES.map(c=>`<option>${c}</option>`).join("");
+  $("#f_city").innerHTML=CITIES.map(c=>`<option>${c}</option>`).join("");
+}
+function chips(){
+  $("#pets").innerHTML=["",...PETS].map(p=>`<button class="chip pet" data-p="${p}" aria-pressed="${S.pet===p}">${p||"全ての動物"}</button>`).join("");
+  $("#tags").innerHTML=TAGS.map(t=>`<button class="chip" data-g="${t}" aria-pressed="${S.tags.includes(t)}">${t}</button>`).join("");
+}
+function render(){
+  const city=$("#city").value,q=$("#q").value.trim().toLowerCase(),sort=$("#sort").value,fo=$("#fav").value;
+  let r=data.filter(d=>(S.tab==="all"||d.type===S.tab)&&(!city||d.city===city)&&(!S.pet||d.pets.includes(S.pet))&&S.tags.every(t=>d.tags.includes(t))&&(!fo||S.favs.has(String(d.id)))&&(!q||[d.name,d.sub,d.city,d.st,d.bio,...d.tags,...d.pets].join(" ").toLowerCase().includes(q)));
+  if(sort==="rating")r.sort((a,b)=>b.rating-a.rating||b.rv-a.rv);
+  if(sort==="price")r.sort((a,b)=>a.price-b.price);
+  if(sort==="review")r.sort((a,b)=>b.rv-a.rv);
+  $("#count").textContent=r.length+"件";
+  $("#empty").hidden=r.length>0;
+  $("#list").innerHTML=r.map(d=>`<article class="card" tabindex="0" data-id="${d.id}">
+   ${d.photos&&d.photos[0]?`<img src="${ps(d.photos[0])}" alt="" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block">`:""}<div class="ch"><div><small>${TL[d.type]}${d.pending?"・審査中":""}</small><p class="serif it">${esc(d.sub)}</p></div>
+    <button class="heart" data-fav="${d.id}" aria-label="お気に入り">${S.favs.has(String(d.id))?"♥":"♡"}</button></div>
+   <div class="cb"><h3>${esc(d.name)}</h3>
+    <div class="meta">${esc(d.city)}・${esc(d.st)}</div>
+    <div class="meta">${d.rv?`★ ${d.rating.toFixed(1)}（${d.rv}件）`:"レビューはまだありません"}　対応：${d.pets.join("・")}</div>
+    ${d.tags.slice(0,3).map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>
+   <div class="cf"><div><span class="meta">料金目安 </span><span class="serif">${yen(d.price)}〜</span></div><span class="meta">詳細・予約 ›</span></div></article>`).join("");
+}
+function openDetail(id){
+  const d=data.find(x=>String(x.id)===String(id));if(!d)return;
+  const today=new Date().toISOString().slice(0,10);
+  const gal=(d.photos&&d.photos.length)?`<div style="display:flex;gap:8px;overflow-x:auto;margin:12px 0">${d.photos.map(x=>`<img src="${ps(x)}" alt="" style="height:170px;border-radius:12px;flex:none">`).join("")}</div>`:"";
+  const ctl=(DB&&typeof d.id==="string"&&(OWNER||d.owner===UID))?`<div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">${d.pending?'<button class="mini" id="appr">承認して公開</button>':''}<button class="mini" id="del">この掲載を削除</button></div>`:"";
+  $("#detailBody").innerHTML=`<button class="x" data-close aria-label="閉じる">✕</button>
+   <p class="serif it" style="margin:0">${esc(d.sub)}</p><h3>${esc(d.name)}</h3>${gal}${d.reg||d.pending?`<p class="meta">動物取扱業 登録番号：${esc(d.reg||"未入力")}${d.pending?"（登録証の確認待ち）":""}</p>`:""}
+   <p class="meta">${esc(d.city)}・${esc(d.st)}<br>${d.rv?`★ ${d.rating.toFixed(1)}（${d.rv}件）`:"新規掲載"}　対応：${d.pets.join("・")}</p>
+   <p class="bio">${esc(d.bio)}</p>
+   <div>${d.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>
+   <p class="serif it" style="margin:18px 0 0">Menu &amp; Price</p>
+   <div class="menu">${d.menu.map(m=>`<div><span>${esc(m[0])}</span><b class="serif" style="font-size:16px">${yen(m[1])}</b></div>`).join("")}</div>
+   <p class="serif it" style="margin:0">Reservation Request</p>
+   <form id="resForm"><div class="grid2">
+    <label>ご希望日 *<input type="date" required min="${today}"></label>
+    <label>時間帯 *<select><option>10:00 – 12:00</option><option>13:00 – 15:00</option><option>15:30 – 17:30</option><option>18:00 以降（相談）</option></select></label>
+    <label class="wide">メニュー *<select id="r_menu">${d.menu.map(m=>`<option>${esc(m[0])}</option>`).join("")}</select></label>
+    <label>動物の種類・サイズ *<input required placeholder="例：トイプードル 3.8kg"></label>
+    <label>お名前 *<input required placeholder="例：青山 玲奈"></label>
+    <label class="wide">特典コード<input id="r_code" value="LITTLEPAWS15"></label></div>
+    <div class="ok" id="resOk" hidden></div>
+    <button class="btn fill" style="width:100%;padding:13px;margin-top:14px" type="submit">予約リクエストを送信</button></form>${ctl}`;
+  $("#resForm").onsubmit=async e=>{e.preventDefault();
+    const f=[...$("#resForm").querySelectorAll("input,select")].map(x=>x.value);
+    const rec={listing:String(d.id),name:d.name,date:f[0],time:f[1],menu:f[2],pet:f[3],owner:f[4],code:f[5],status:"新規",by:UID||"",created:Date.now()};
+    try{if(DB)await DB.collection("requests").add(rec);else reqs.push(rec);
+      const ok=$("#resOk");ok.hidden=false;ok.textContent=`「${d.name}」へリクエストを送信しました。確定のご連絡をお待ちください。`;
+      toast("予約リクエストを送信しました")}catch(err){toast("送信に失敗しました")}};
+  $("#detail").showModal();
+  if($("#appr"))$("#appr").onclick=async()=>{try{await DB.collection("listings").doc(d.id).update({pending:false});$("#detail").close();toast("公開しました")}catch(e){toast("失敗しました")}};
+  if($("#del"))$("#del").onclick=async()=>{try{await DB.collection("listings").doc(d.id).delete();$("#detail").close();toast("削除しました")}catch(e){toast("失敗しました")}};
+}
+async function copy(code){
+  try{await navigator.clipboard.writeText(code);toast(`コード「${code}」をコピーしました`)}catch(e){toast(`特典コード：${code}`)}
+}
+$("#tabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;S.tab=b.dataset.t;
+  document.querySelectorAll("#tabs button").forEach(x=>x.setAttribute("aria-selected",x===b));render()};
+$("#pets").onclick=e=>{const b=e.target.closest("button");if(!b)return;S.pet=b.dataset.p;chips();render()};
+$("#tags").onclick=e=>{const b=e.target.closest("button");if(!b)return;const t=b.dataset.g;
+  S.tags=S.tags.includes(t)?S.tags.filter(x=>x!==t):[...S.tags,t];chips();render()};
+["#city","#q","#sort","#fav"].forEach(s=>$(s).addEventListener("input",render));
+$("#reset").onclick=()=>{S.tab="all";S.pet="";S.tags=[];$("#city").value="";$("#q").value="";$("#fav").value="";
+  document.querySelectorAll("#tabs button").forEach(x=>x.setAttribute("aria-selected",x.dataset.t==="all"));chips();render();toast("条件をリセットしました")};
+$("#list").onclick=e=>{
+  const f=e.target.closest("[data-fav]");
+  if(f){const id=f.dataset.fav;S.favs.has(id)?S.favs.delete(id):S.favs.add(id);saveFavs();render();return}
+  const c=e.target.closest(".card");if(c)openDetail(c.dataset.id)};
+$("#list").onkeydown=e=>{if(e.key==="Enter"&&e.target.classList.contains("card"))openDetail(e.target.dataset.id)};
+document.addEventListener("click",e=>{
+  const c=e.target.closest("[data-copy]");if(c)copy(c.dataset.copy);
+  if(e.target.closest("[data-close]"))e.target.closest("dialog").close();
+  if(e.target.tagName==="DIALOG")e.target.close();
+});
+$("#ins").onclick=()=>$("#info").showModal();
+["#addTop","#addBtm"].forEach(s=>$(s).onclick=()=>$("#form").showModal());
+$("#addForm").onsubmit=async e=>{e.preventDefault();
+  const type=$("#f_type").value,price=+$("#f_price").value;
+  const doc={type,pending:true,name:$("#f_name").value.trim(),sub:type==="salon"?"New Salon":"New Sitter",city:$("#f_city").value,st:"詳細は審査後に掲載",pets:[$("#f_pet").value],rating:0,rv:0,tags:[],price,bio:$("#f_bio").value.trim()||"紹介文は準備中です。",menu:["基本料金|"+price],reg:$("#f_reg").value.trim(),owner:UID||"",created:Date.now()};
+  const prevU=pics.map(p=>p.u);let ids=[];
+  if(pics.length&&ASSETS){toast("写真をアップロード中…");try{for(const p of pics)ids.push((await ASSETS.upload(p.b)).id)}catch(err){toast("写真のアップロードに失敗しました")}}
+  doc.photos=ids;
+  try{if(DB){await DB.collection("listings").add(doc);toast("掲載を保存しました（審査中）")}
+    else{dbList.unshift({...doc,photos:ids.length?ids:prevU,id:"l"+nid++,menu:[["基本料金",price]]});sync();toast("掲載を追加しました（この画面のみ）")}}
+  catch(err){toast("保存に失敗しました")}
+  const nm=doc.name;e.target.reset();pics=[];prev();$("#form").close();location.hash="directory";
+  $("#nextName").textContent=nm;$("#next").showModal()};
+const OPS="運営用メールアドレス（準備中）";
+$("#nextOps").textContent=OPS;
+const ps=x=>String(x).startsWith("data:")?x:"/_blob/"+x;
+let ASSETS=null,SAMPLE=null,pics=[];
+async function shrink(file){const im=await createImageBitmap(file);const k=Math.min(1,1280/Math.max(im.width,im.height));
+  const c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+  const b=await new Promise(r=>c.toBlob(r,"image/jpeg",.82));return{b,u:c.toDataURL("image/jpeg",.6)}}
+function prev(){$("#f_prev").innerHTML=pics.map((p,i)=>`<div style="position:relative"><img src="${p.u}" alt="" style="width:76px;height:76px;object-fit:cover;border-radius:10px"><button type="button" class="x" data-px="${i}" style="position:absolute;top:-6px;right:-6px;width:22px;height:22px;font-size:10px;float:none" aria-label="写真を削除">✕</button></div>`).join("")}
+$("#f_photos").onchange=async e=>{for(const f of [...e.target.files]){if(pics.length>=4){toast("写真は4枚までです");break}
+  try{pics.push(await shrink(f))}catch(err){toast("読み込めない画像がありました")}}e.target.value="";prev()};
+$("#aiBtn").onclick=async()=>{const name=$("#f_name").value.trim();if(!name){toast("先に屋号を入力してください");return}
+  const type=$("#f_type").value==="salon"?"ペットサロン":"ペットシッター",memo=$("#f_bio").value.trim(),btn=$("#aiBtn");
+  btn.disabled=true;$("#aiMsg").textContent="作成中…";
+  try{const r=await SAMPLE(`あなたはペット向けサービス検索サイトの編集者です。次の事業者の紹介文を日本語で作ってください。
+条件: 全体で150〜220文字。2段落に分け、段落の間に空行を入れる（1段落目はサービスの特徴、2段落目はご利用への姿勢や雰囲気）。上質で落ち着いた丁寧な文体。誇大表現や根拠のない「No.1」「最安」は禁止。記載のない資格・実績・設備は作らない。本文のみを出力し、見出しや引用符は付けない。
+業態: ${type}
+屋号: ${name}
+エリア: ${$("#f_city").value}
+対応動物: ${$("#f_pet").value}
+基本料金: ${$("#f_price").value||"未設定"}円
+${memo?"オーナーのメモ（これを元に整えてください）: "+memo:"メモなし（上記の基本情報だけで作成してください）"}`);
+    $("#f_bio").value=r.text.trim().slice(0,300);$("#aiMsg").textContent="作成しました。内容を確認して編集してください。"}
+  catch(err){$("#aiMsg").textContent=err&&err.code==="not_granted"?"AIの利用が許可されませんでした":"作成できませんでした"}
+  btn.disabled=false};
+async function initExtras(){try{ASSETS=await claude.use("assets");SAMPLE=await claude.use("sample")}catch(e){}
+  if(SAMPLE)$("#aiBtn").hidden=false;if(!ASSETS)$("#photoBox").hidden=true}
+function sync(){data=[...dbList,...BASE];render()}
+const fromDoc=x=>{const v=x.data()||{};return {...v,id:x.id,menu:(v.menu||[]).map(t=>{const i=t.lastIndexOf("|");return [t.slice(0,i),+t.slice(i+1)]})}};
+function saveFavs(){if(DB&&UID)DB.collection("data/users/"+UID).doc("favs").set({ids:[...S.favs]}).catch(()=>{})}
+$("#reqBtn").onclick=()=>{const L=[...reqs].sort((a,b)=>(b.created||0)-(a.created||0));
+  $("#reqsBody").innerHTML=`<button class="x" data-close aria-label="閉じる">✕</button><p class="serif it" style="margin:0">Inbox</p><h3>予約リクエスト（${L.length}）</h3>`+(L.length?L.map(r=>`<div class="menu" style="padding:12px 16px"><b>${esc(r.name)}</b><br><span class="meta">${esc(r.date)} ${esc(r.time)}｜${esc(r.menu)}<br>${esc(r.pet)}／${esc(r.owner)}／コード：${esc(r.code)}</span><br><span class="tag">${esc(r.status)}</span> <button class="mini" data-rs="${esc(r.id)}">確定にする</button> <button class="mini" data-rd="${esc(r.id)}">削除</button></div>`).join(""):'<p class="meta">まだリクエストはありません。</p>');
+  if(!$("#reqs").open)$("#reqs").showModal()};
+document.addEventListener("click",e=>{
+  const px=e.target.closest("[data-px]");if(px){pics.splice(+px.dataset.px,1);prev()}
+  const a=e.target.closest("[data-rs]"),b=e.target.closest("[data-rd]");
+  if(a&&DB)DB.collection("requests").doc(a.dataset.rs).update({status:"確定"}).catch(()=>toast("失敗しました"));
+  if(b&&DB)DB.collection("requests").doc(b.dataset.rd).delete().catch(()=>toast("失敗しました"));
+});
+async function initDb(){
+  try{
+    const [db,u]=await Promise.all([claude.use("db"),claude.use("user")]);
+    if(!db)return;DB=db;
+    if(u){UID=await u.id();OWNER=await u.isOwner()}
+    db.collection("listings").onSnapshot(s=>{dbList=s.docs.map(fromDoc).sort((x,y)=>(y.created||0)-(x.created||0));sync()},()=>{});
+    if(OWNER){$("#reqBtn").hidden=false;
+      db.collection("requests").onSnapshot(s=>{reqs=s.docs.map(x=>({...x.data(),id:x.id}));if($("#reqs").open)$("#reqBtn").onclick()},()=>{})}
+    if(UID){const f=await db.collection("data/users/"+UID).doc("favs").get();if(f.exists){S.favs=new Set(f.data().ids||[]);render()}}
+  }catch(e){}
+}
+fillCities();chips();render();
+if(window.claude){initExtras();initDb()}
+</script>
+</body>
+</html>
